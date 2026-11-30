@@ -1,41 +1,55 @@
-# 本目录里哪些文件**不在** Git 里，以及怎么重算
+# 本目录的大文件：已用 Git LFS 入库
 
-> 2026-11-30 说明。本目录的脚本与结果 CSV 已全部入库；
-> 只有下面两个 parquet 因为超过 GitHub 单文件 100MB 硬限制而留在本地。
+> 2026-11-30 更新。此前这份说明写的是"两个 parquet 不在 Git 里"，
+> 现已改用 Git LFS 推送成功，内容如下。
 
-| 文件 | 体积 | 为什么不在 Git 里 |
+## 现状
+
+| 文件 | 体积 | 存放方式 |
 |---|---|---|
-| `extra_factors.parquet` | **582 MB** | 超 GitHub 100MB 硬限制 5.8 倍 |
-| `panel.parquet` | **293 MB** | 超 GitHub 100MB 硬限制 2.9 倍 |
+| `panel.parquet` | 293 MB | **Git LFS**（指针入库） |
+| `extra_factors.parquet` | 582 MB | **Git LFS**（指针入库） |
+| `picks.csv` | 12.6 MB | 普通 Git |
+| 其余脚本与 CSV | 均 <0.2 MB | 普通 Git |
 
-（`picks.csv` 12.6 MB，在限额内，已入库。）
+两个 parquet 超过了 GitHub 普通仓库单文件 100MB 的硬限制，因此走 LFS。
+`.gitattributes` 只跟踪这两个具体路径（窄模式），不影响仓库里其它 `*.parquet` 的忽略规则。
 
-## 怎么重算
+## 克隆时要注意
 
-两个 parquet 都是**完全可重算**的中间产物，不依赖任何外部黑箱：
-
-```bash
-# 1) 研究面板（依赖 data/curated/ 下的 PIT 成分与 30m 行情）
-python research/2026-11_gtja191_first_batch/build_panel.py
-
-# 2) 第二批 12 个候选因子
-python research/2026-11_gtja191_first_batch/build_extra.py
-```
-
-前置数据（`data/curated/cn_index_pit_universe_*.parquet`、`cn_stock_30m_post_*.parquet`）
-按 `data/README.md` 备好即可。数据本身不入库是仓库的既定规则（可由 `raw/` + 代码重建）。
-
-## 想强制把它们放进 Git 的唯一办法
-
-GitHub 对大文件只支持 **Git LFS**：
+LFS 对象不会随普通 Git 操作自动全部下载，拿到仓库后如需完整数据：
 
 ```bash
 git lfs install
-git lfs track "research/2026-11_gtja191_first_batch/result/*.parquet"
-git add -f research/2026-11_gtja191_first_batch/result/*.parquet
-git commit -m "用 LFS 存放 GTJA191 面板与因子中间件"
-git push
+git lfs pull
 ```
 
-**注意**：两个文件合计 **875 MB**，会占用 LFS 免费额度（1 GB 存储 / 1 GB 月流量）
-的绝大部分，且首次推送较慢。建议先确认额度再执行。
+若只想要代码与结果 CSV、不要 875 MB 的中间件：
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ThunderRider/FactorResearch.git
+```
+
+## 两者都可以重算，不必依赖 LFS
+
+```bash
+python research/2026-11_gtja191_first_batch/build_panel.py    # → panel.parquet
+python research/2026-11_gtja191_first_batch/build_extra.py    # → extra_factors.parquet
+```
+
+前置数据按 `data/README.md` 备好即可。**若 LFS 额度紧张，优先用重算，而不是拉 LFS。**
+
+## 推送踩过的坑（供以后参考）
+
+第一次直接 `git push` 时，两个对象合计 875 MB 经本地代理（127.0.0.1:7897）上传，
+传了约 1.3 GB 流量后停滞在 0 KB/s，且远端一个对象都没收到——全部耗在重试上。
+
+解决办法（已写入本仓库 git config）：
+
+```bash
+git config lfs.concurrenttransfers 1     # 串行，避免并发连接被代理掐
+git config lfs.activitytimeout 900       # 默认 30s 太短
+git lfs push --object-id origin <oid>    # 逐个对象推，失败不回滚已完成的部分
+```
+
+改成串行 + 逐个推之后：panel 11 秒、extra 8 分 44 秒（1.2 MB/s），一次成功。

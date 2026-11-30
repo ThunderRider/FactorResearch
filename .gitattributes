@@ -1,0 +1,2 @@
+research/2026-11_gtja191_first_batch/result/extra_factors.parquet filter=lfs diff=lfs merge=lfs -text
+research/2026-11_gtja191_first_batch/result/panel.parquet filter=lfs diff=lfs merge=lfs -text

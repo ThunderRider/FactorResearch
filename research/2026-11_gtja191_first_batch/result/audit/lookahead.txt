@@ -1,0 +1,5 @@
+判定   PASS   panel 前视体检
+   - ok   A.field_coverage           ok
+   - ok   A2.pit_fields_registered   ok
+   - ok   A2.active_has_retire_if    ok
+   - ok   A2.rejected_has_reason     ok

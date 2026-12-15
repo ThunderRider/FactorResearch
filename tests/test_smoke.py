@@ -355,7 +355,7 @@ def test_registry_loads_and_is_consistent():
 
     reg = load_registry("factors")
     assert len(reg["factors"]) >= 10
-    assert "vol_ratio" in active_factor_ids()
+    assert set(active_factor_ids()) == {f["id"] for f in reg["factors"] if f["status"] == "active"}
     # active 的因子必须有退役条件
     for f in reg["factors"]:
         if f.get("status") == "active":

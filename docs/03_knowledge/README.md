@@ -13,6 +13,7 @@
 | [`factor_zoo.md`](factor_zoo.md) | ★★ **已测因子总表**：定义、方向、IC、NW-t、独立性、组合层、状态 | 想加新因子前查重 |
 | [`falsified.md`](falsified.md) | ★★ **已证伪方向**：15 条死路 + 数字 + 死因 | 想试"新"方向前查一遍 |
 | [`cn_market_notes.md`](cn_market_notes.md) | **A 股微观结构**：日内季节性、涨跌停、停牌、复权、成本、小盘 α 的代价…每条都有实测数字 | 设计因子 / 解释异常 |
+| [`agent_frameworks_survey.md`](agent_frameworks_survey.md) | ★★ **外部 AI 研究 Agent 框架调研**：Cairn / ARTEX / RD-Agent / AlphaAgent 的原理、代码事实与融合可行性（推荐：Cairn 搜索内核 × AlphaAgent 评估 × 七道门终审） | 想引入 AI Agent 自动化因子搜索前 |
 | [`reference/`](reference/) | 参考材料：`量化防过拟合系列重塑_merged.pdf`（8 篇框架） | 需要理论推导时 |
 
 ---

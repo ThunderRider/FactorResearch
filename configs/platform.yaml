@@ -1,0 +1,53 @@
+project_id: factorresearch-offline
+evaluation_attempt_limit: 20
+max_workers: 2
+
+profiles:
+  gtja191_historical_v1:
+    kind: historical
+    visibility: development
+    scenario_version_id: gtja191-1445-next-1115-v1
+    sample_plan_id: gtja191-exposed-20230911-20260513-v1
+    policy_version_id: gtja191-historical-v1
+    panel: research/2026-11_gtja191_first_batch/result/panel.parquet
+    panel_sha256: 777e2dbd9e6db599f80d1ce9f58042bdf9beeaca33cbe2c32f66162bca054435
+    timeout_seconds: 900
+
+  gtja191_development_v1:
+    kind: development
+    visibility: development
+    scenario_version_id: gtja191-1445-next-1115-v1
+    sample_plan_id: gtja191-exposed-20230911-20260513-v1
+    policy_version_id: development-v1
+    panel: research/2026-11_gtja191_first_batch/result/panel.parquet
+    panel_sha256: 777e2dbd9e6db599f80d1ce9f58042bdf9beeaca33cbe2c32f66162bca054435
+    label: ret_1445_next_1115
+    allowed_factors: [gtja_001, gtja_016, gtja_049, gtja_057, gtja_117]
+    pools: [mac, min]
+    start: "2023-09-11"
+    end: "2026-05-13"
+    min_names: 30
+    nw_lag: 20
+    n_quantiles: 10
+    orth_controls: [log_amt20, log_mktcap, vol_20d, ret_20d]
+    n_picks: 20
+    max_exposure: 0.96
+    max_weight: 0.19
+    cost_one_way: 0.001
+    timeout_seconds: 300
+
+  mac_5m_preflight_v1:
+    kind: window_preflight
+    visibility: development
+    scenario_version_id: mac-1430-next-1130-v1
+    sample_plan_id: mac-observed-preflight-20-sessions-v1
+    policy_version_id: development-v1
+    prices_dir: ../wpqc_factor/data_rq
+    universe: data/curated/cn_index_pit_universe_20200102_20260518.parquet
+    pool: mac
+    sample_sessions: 20
+    timezone: Asia/Shanghai
+    decision: "14:30"
+    entry: ["14:35", "14:45"]
+    exit: ["11:20", "11:30"]
+    window_fields: {}

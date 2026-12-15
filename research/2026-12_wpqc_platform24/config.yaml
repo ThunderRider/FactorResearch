@@ -1,0 +1,76 @@
+# 平台 24 条对齐 / 回测的参数。改任何值 = 一次新试验 -> 记 trials_log。
+meta:
+  run_id: "20261215-wpqc-platform24"
+  owner: lead
+  started_at: "2026-12-15"
+
+data:
+  panel_warmup: "research/2026-12_wpqc_platform24/result/panel_warmup.parquet"
+  extra: "artifacts/results/20261215-data-update/v9_ext/result/extra_factors.parquet"
+  universe: "data/curated/cn_index_pit_universe_20200102_20261214.parquet"
+  index_volume: "/home/pl_ubuntu/my_quantproject/wpqc_factor/data_rq/cn_index_30m_post_volume_20200101_20261214.parquet"
+  platform_ranking: "D:/Data/ranking.csv"
+
+labels:
+  wpqc: ret_1445_next_1115
+  platform: ret_1445_next_1330
+
+sample:
+  full: ["2023-09-11", "2026-12-14"]
+  old: ["2023-09-11", "2026-05-13"]
+  platform: ["2026-01-23", "2026-12-11"]
+  split: "2024-12-31"
+  embargo_days: 120
+
+signal:
+  ts_z_window: 20
+  ts_z_min_periods: 10
+  ts_z_clip: 8.0
+  op_window: 5
+  op_min_periods: 3
+  residual_controls: [v8_raw, log_amt20, vol_20d]
+  residual_min_names: 30
+  residual_clip: 3.0
+  residual_weight: 0.25
+  residual_population_std: true
+  v8_component_clip: 3.0
+
+portfolio:
+  n_mac: 2
+  n_min: [4, 50]
+  primary_n_min: 4
+  budget: 0.96
+  cost_one_way: 0.001
+  tier:
+    index: "399303.XSHE"
+    window: 72
+    bar: "14:30"
+    high: 1.0
+    low: 0.01
+
+# 平台 24 条候选（实验号 -> 信号列表）。i001 是 V8 基准。
+experiments:
+  i096: [aq_r5_1, aq_r8_3]
+  i216: [aq_r5_3, aq_r6_2]
+  i039: [aq_r8_3]
+  i149: [aq_r10_1, aq_r7_3]
+  i204: [aq_r14_2, aq_r5_3]
+  i022: [aq_r7_5]
+  i331: [aq_r11_4, aq_r9_2]
+  i362: [aq_r10_3, aq_r14_2]
+  i283: [aq_r14_2, aq_r1_3]
+  i515: [aq_r5_4, aq_r6_2]
+  i203: [aq_r5_2, aq_r5_3]
+  i492: [aq_r1_4, aq_r6_2]
+  i361: [aq_r10_3, aq_r9_2]
+  i278: [aq_r2_5, aq_r5_1]
+  i334: [aq_r11_4, aq_r11_5]
+  i332: [aq_r11_4, aq_r14_2]
+  i070: [aq_r3_2]
+  i067: [aq_r1_2]
+  i110: [aq_r1_2, aq_r5_1]
+  i126: [aq_r11_4, aq_r1_2]
+  i124: [aq_r1_2, aq_r1_3]
+  i114: [aq_r8_3, aq_r8_5]
+  i231: [aq_r11_4, aq_r5_2]
+  i347: [aq_r14_2, aq_r1_5]

@@ -89,7 +89,7 @@ def build_report(ic_df: pd.DataFrame, dec_df: pd.DataFrame,
         lines.append("")
 
     if not ls_df.empty:
-        lines.append("【多空价差 q_top − q_bottom】盈亏平衡线 = 20bp/日（单边 0.1% × 两腿）")
+        lines.append("【多空价差 q_top − q_bottom】盈亏平衡线 = 2×单边成本×τ（全换 20bp/日；实测换手约 9.3bp）")
         show = [c for c in ("pool", "factor", "spread_bp", "t_naive",
                             "t_newey_west", "n_days") if c in ls_df.columns]
         lines.append(ls_df[show].to_string(index=False,

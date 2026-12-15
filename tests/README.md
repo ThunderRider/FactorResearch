@@ -26,7 +26,7 @@ python -m pytest tests -q
 | `test_decile_is_monotone_on_strong_signal` | 分层排序反了 |
 | `test_allocate_respects_cap` / `_keeps_cash_when_all_capped` | 单票上限被突破 / 现金被强行用掉 |
 | `test_backtest_cost_formula` | 日成本公式错（应为 `单边 × (今日+昨日敞口)`） |
-| `test_per_unit_breakeven_flag` | 盈亏平衡线（0.200%/日）判定失效 |
+| `test_per_unit_breakeven_flag` | 盈亏平衡线判定失效（全换上界 0.200%/日；有 `traded` 列时按实测换手） |
 | `test_fragility_curve_decreases` | 脆弱性曲线方向错 |
 | `test_block_bootstrap_interval_contains_point` | 自举实现错 |
 | `test_concentration_detects_extreme_day` | 收益集中度算错 |

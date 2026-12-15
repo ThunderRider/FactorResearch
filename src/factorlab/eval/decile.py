@@ -77,7 +77,7 @@ def long_short_spread(
     """q_top − q_bottom 的日均价差（bp）与 t 值。
 
     ``t`` 用逐日价差序列算（naive），并附 Newey-West 版本。
-    判定参考：盈亏平衡线是每单位敞口 20bp/日（单边 0.1% × 两条腿）。
+    判定参考：盈亏平衡线是每单位敞口 `2×单边成本×τ`（全换 20bp/日；实测换手约 9.3bp）。
     """
     from factorlab.eval.ic import naive_t, newey_west_t
 

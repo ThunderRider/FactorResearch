@@ -1,0 +1,46 @@
+run_id: 20261215-wpqc-v9
+owner: lead
+created: 2026-12-15
+
+data:
+  panel: research/2026-11_gtja191_first_batch/result/panel.parquet
+  extra: research/2026-11_gtja191_first_batch/result/extra_factors.parquet
+  index_volume: /home/pl_ubuntu/my_quantproject/wpqc_factor/data_rq/cn_index_30m_post_volume_20200101_20260518.parquet
+
+labels:
+  primary: ret_1445_next_1115
+  platform: ret_1445_next_1330
+
+z:
+  clip: 3.0
+  by: [pool, date]
+
+window:
+  delta: 5
+  roll: 5
+  min_periods: 3
+
+residual:
+  controls: [v8_z, log_amt20_z, vol_20d_z]
+  weight: 0.25
+
+variants:
+  i096: [r5_1, r8_3]
+  i216: [r5_3, r6_2]
+
+portfolio:
+  n_mac: 2
+  n_min: [4, 50]
+  budget: 0.96
+  cost_one_way: 0.001
+  tier:
+    index: 399303.XSHE
+    window: 72
+    bar: "14:30"
+    high: 1.0
+    low: 0.01
+
+sample:
+  start: 2023-09-11
+  split: 2024-12-31
+  embargo_days: 120

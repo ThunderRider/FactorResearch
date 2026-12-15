@@ -684,6 +684,42 @@ factors:
     status_changed: "2026-11-26"
     status_reason: "第二批筛选：门 3 + 门 4 通过（两池），门 5/6 未做"
 
+  - id: wpqc_v9
+    label: V8 + 双分支残差信号（v9）
+    family: 信号工程
+    status: watch
+    direction: positive
+    definition: |
+      score = z(V8_raw) + 0.25 × mean( resid_z(signal_A), resid_z(signal_B) )
+      resid = signal 对 [v8_z, log_amt20_z, vol_20d_z] 的截面回归残差，再标准化
+      i096: A=r5_1 Δ5(Z(amihud))×(σ5(Z(amt20))−mean5(Z(vol_ratio))), B=r8_3 Δ5(Z(gtja_049))×σ5(Z(g111))
+      i216: A=r5_3 σ5(Z(amt20))−Δ5(Z(g093))×mean5(Z(gtja_049)), B=r6_2 Δ1(Z(ret_20d))×(...)
+    formula_code: "research/2026-12_wpqc_v9/run.py::build"
+    params: {weight: 0.25, window: 5, clip: 3.0}
+    pit_fields: [v1430, c1430, open, high, low, close, volume, day_amt, day_vol]
+    labels: [ret_1445_next_1115, ret_1445_next_1330]
+    independent: false
+    notes: |
+      外部平台给的信号工程配方。方向核对只有 r8_3 站得住（IC +0.0218, t 5.81）；
+      r5_3 原始方向与标注相反（t −7.21）；r5_1/r6_2 基本为零。
+      加 0.25 权重后 IC 与 V8 持平（0.06945 vs 0.06957），无横截面增量。
+      i096@N=50 样本内略优（净 +10.46% vs +9.36%）但 OOS 更差，k=5 脆弱性不过。
+    evidence:
+      ic: {v8: 0.06957, i096: 0.06945, i216: 0.06734, n_days: 637}
+      signals_min: {r8_3: 0.02182, r5_3: -0.01934, r5_1: -0.00013, r6_2: -0.00033}
+      portfolio: {i096_n50: {unit_bp: 31.05, net_ann_pct: 10.46, oos_unit_bp: 13.95},
+                  v8_n50: {unit_bp: 29.27, net_ann_pct: 9.36, oos_unit_bp: 15.23}}
+      turnover_pct: {n4: 57.87, n50: 46.61}
+    source_run: "20261215-wpqc-v9"
+    source_doc: "research/2026-12_wpqc_v9/conclusion.md"
+    retire_if:
+      - "r8_3 单独入组合后 k=5 仍 <= 0"
+      - "OOS 单位敞口连续 2 个季度低于 V8"
+    status_changed: "2026-12-15"
+    status_reason: |
+      预注册判据触发两条：(1) 4 条信号中 3 条方向不符；(3) 剔最好 5 天后 N=50 为 -0.82% <= 0。
+      加残差后 IC 与 V8 持平，OOS 反而更差 -> 判不成立，保留 watch 以记录来源与换手率发现。
+
   # ================================================================
   # E. 控制变量（不是选股因子）
   # ================================================================

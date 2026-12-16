@@ -1,0 +1,11 @@
+pool,high_tier,mean_bp,t,win_pct,std_bp,n_days
+mac top2,True,26.84,2.02,56.5,218.7,170
+mac top2,False,1.2,0.2,47.1,183.5,788
+min top4,True,16.5,0.78,50.6,222.7,170
+min top4,False,-12.65,-1.11,48.1,204.6,788
+min top10,True,25.24,1.65,53.5,203.6,170
+min top10,False,-2.38,-0.27,50.8,186.3,788
+min top50,True,35.15,2.82,59.4,185.2,170
+min top50,False,9.11,1.29,53.8,168.6,788
+min top100,True,35.19,3.06,57.6,181.3,170
+min top100,False,10.21,1.51,53.3,165.3,788

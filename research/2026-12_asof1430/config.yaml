@@ -1,0 +1,21 @@
+run_id: 20261216-asof1430
+owner: lead
+created: 2026-12-16
+
+data:
+  panel: research/2026-11_gtja191_first_batch/result/panel.parquet
+  asof1430: research/2026-12_asof1430/result/asof1430.parquet
+  raw_30m: /home/pl_ubuntu/my_quantproject/wpqc_factor/data_rq
+
+labels:
+  primary: ret_1445_next_1115
+  platform: ret_1445_next_1330
+
+sample:
+  start: 2023-09-11
+  end: 2026-05-13
+
+notes:
+  - "30m bar 到 14:30 为止（10:00,10:30,11:00,11:30,13:30,14:00,14:30）共 7 根"
+  - "amount = Σ(close_bar × volume_bar)，因 30m 无 amount 字段"
+  - "所有因子在 14:30 已知，不再 shift(1)"

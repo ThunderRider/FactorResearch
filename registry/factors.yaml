@@ -750,6 +750,64 @@ factors:
         measured: "平台 README 的字段 Z 是每股票过去 20 观测的时序 Z (≥10 有效, ddof=1, ±8)，不是本实现用的 (pool,date) 截面 Z (±3)；r6_2 的 ret_20d 是 Δ1 不是 Δ5；残差 <30→0、÷总体std。按 README 重算（637 天, min 池, 11:15）：r5_1 raw +0.00487 (t 1.74)、r8_3 +0.00877 (t 2.15)、r5_3 -0.00596 (t -1.52)、r6_2 +0.00229 (t 0.58)；r5_3 残差符号翻转为 -0.00364。"
         verdict: "旧信号层结论只适用于旧实现，不能用于平台 24 条；V8 与 score 级结论不变（V8 在 637 天窗口逐项复现；i096 score IC 0.06993 vs V8 0.06957）。状态仍 watch。"
 
+  - id: intraday_skew
+    label: 日内偏度（7 根 30m bar 收益）
+    family: 日内结构
+    status: draft
+    direction: negative
+    definition: "T 日 10:00..14:30 共 7 根 30m bar 的收盘收益偏度（skew）"
+    formula_code: "research/2026-12_asof1430/build.py::bar_skew"
+    params: {bars: 7, window: "10:00-14:30"}
+    pit_fields: [close]
+    labels: [ret_1445_next_1115]
+    independent: true
+    notes: |
+      min 池 IC -0.0176 (t -6.54)。与 vol_ratio/vol_20d/amihud/ret_20d 的截面秩相关全部 <0.06。
+      只做了 IC，门 4/5 未做。
+    evidence:
+      min_pool: {ic: -0.0176, t_nw: -6.54, n_days: 637}
+    source_run: "20261216-asof1430"
+    status_changed: "2026-12-16"
+    status_reason: "as-of-14:30 重建时新增，仅完成因子层（门 3 初筛）"
+
+  - id: intraday_vol
+    label: 日内已实现波动（7 根 30m bar）
+    family: 日内结构
+    status: draft
+    direction: negative
+    definition: "T 日 10:00..14:30 共 7 根 30m bar 收益的标准差"
+    formula_code: "research/2026-12_asof1430/build.py::intraday_vol"
+    params: {bars: 7, window: "10:00-14:30"}
+    pit_fields: [close]
+    labels: [ret_1445_next_1115]
+    independent: false
+    notes: |
+      min 池 IC -0.0696 (t -11.68)。与 vol_20d 相关 0.423，需正交。
+    evidence:
+      min_pool: {ic: -0.0696, t_nw: -11.68, n_days: 637, corr_vol_20d: 0.423}
+    source_run: "20261216-asof1430"
+    status_changed: "2026-12-16"
+    status_reason: "as-of-14:30 重建时新增，仅完成因子层（门 3 初筛）"
+
+  - id: tail_share
+    label: 尾盘 30 分钟成交占比
+    family: 日内结构
+    status: draft
+    direction: positive
+    definition: "v14:30 / Σv(10:00..14:30)（最后一根 30m bar 占当日截至 14:30 成交量的比例）"
+    formula_code: "research/2026-12_asof1430/build.py::tail_share"
+    params: {bars: 7}
+    pit_fields: [volume]
+    labels: [ret_1445_next_1115]
+    independent: true
+    notes: |
+      min 池 IC +0.0411 (t 13.57)。与 vol_ratio 相关 0.407，需正交。
+    evidence:
+      min_pool: {ic: 0.0411, t_nw: 13.57, n_days: 637, corr_vol_ratio: 0.407}
+    source_run: "20261216-asof1430"
+    status_changed: "2026-12-16"
+    status_reason: "as-of-14:30 重建时新增，仅完成因子层（门 3 初筛）"
+
   # ================================================================
   # E. 控制变量（不是选股因子）
   # ================================================================

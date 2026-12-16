@@ -71,7 +71,7 @@ def build_daily():
     log("读 30m OHLCV ...")
     data = {}
     for f in FIELDS:
-        d = pd.read_parquet(DATA / f"cn_stock_30m_post_{f}_20200101_20260518.parquet")
+        d = pd.read_parquet(DATA / f"cn_stock_30m_post_{f}_20200101_20261214.parquet")
         d.index = pd.to_datetime(d.index)
         data[f] = d
     log(f"  close shape {data['close'].shape}")
@@ -204,8 +204,8 @@ def main() -> int:
         parts.append(s)
     long = pd.concat(parts, axis=1).reset_index()
     long["date"] = pd.to_datetime(long["date"])
-    long.to_parquet(RES / "asof1430.parquet", index=False, compression="zstd")
-    log(f"写出 {RES/'asof1430.parquet'}  {long.shape}")
+    long.to_parquet(RES / "asof1430_ext.parquet", index=False, compression="zstd")
+    log(f"写出 {RES/'asof1430_ext.parquet'}  {long.shape}")
     print("\n覆盖率:")
     print(long.drop(columns=["date", "ticker"]).notna().mean().round(3).to_string())
     return 0

@@ -24,6 +24,8 @@ data/
 **只有 `raw/` 不可重建。** 其余三级都可以由 `raw/` + 代码重算。
 因此 `.gitignore` 只允许 `README.md` / `MANIFEST.csv` / `.gitkeep` 入库。
 
+> **例外（2026-12-17）**：为让「分池档位」研究可复现，`data/curated/rq_pit/index_30m_{volume,close,turnover}.parquet`（27 个候选指数 30m 成交量/收盘/成交额，约 5 MB）已强制入库（路径在 `data/MANIFEST.csv` 有登记）；其余 `data/curated/**` 仍不入库。
+
 ---
 
 ## 1. 启动：第一次怎么把数据填进来

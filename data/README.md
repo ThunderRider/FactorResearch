@@ -25,6 +25,8 @@ data/
 因此 `.gitignore` 只允许 `README.md` / `MANIFEST.csv` / `.gitkeep` 入库。
 
 > **例外（2026-12-17）**：为让「分池档位」研究可复现，`data/curated/rq_pit/index_30m_{volume,close,turnover}.parquet`（27 个候选指数 30m 成交量/收盘/成交额，约 5 MB）已强制入库（路径在 `data/MANIFEST.csv` 有登记）；其余 `data/curated/**` 仍不入库。
+> **补充（2026-12-17）**：`data/curated/rq_pit/{financials_pit,daily_extras,open_auction}.parquet`（13 / 50 / 34 MB：PIT 财务、日度补充、9:25 竞价）已用 **Git LFS** 入库（`.gitattributes` 窄模式三行）；克隆后 `git lfs pull`，不想拉大文件用 `GIT_LFS_SKIP_SMUDGE=1 git clone`。
+
 
 ---
 
